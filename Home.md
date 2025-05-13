@@ -8,6 +8,6 @@ Welcome to the KEF wiki, here you will find documentation on how to use KEF and 
 ### Implementation
 
 * [Octets](https://github.com/tpkarras/KEF/wiki/Octets)
-* [Length characters](https://github.com/tpkarras/KEF/wiki/Length characters)
-* [Ciphers](https://github.com/tpkarras/KEF/wiki/Length characters)
+* [Length characters](https://github.com/tpkarras/KEF/wiki/Length-characters)
+* [Ciphers](https://github.com/tpkarras/KEF/wiki/Length-characters)
 * [OpenSSL](https://github.com/tpkarras/KEF/wiki/OpenSSL)
