@@ -2,7 +2,10 @@ Encrypting data is a one step process and decrypting data is a two step process.
 
 ## Encrypting data
 
-Encrypting data is done through the **encryptDataKEF()** function which will take the data provided and split it into ranges set by the byte range of which can be the default or manually set as long as it's not less than the **MIN_BYTES** or **MAX_BYTES** constants. Anything below or above will either cause a segmentation fault or be too much for OpenSSL to handle.
+Encrypting data is done through the **encryptDataKEF()** function which will take the data provided and split it into ranges set by the byte range of which can be the default or manually set.
+
+> [!IMPORTANT]
+> The byte range cannot be less than the **MIN_BYTES** or **MAX_BYTES** constants. Anything below or above will either cause a segmentation fault or be too much for OpenSSL to handle.
 
 The description for the **encryptDataKEF()** function is below.
 
@@ -10,7 +13,8 @@ The description for the **encryptDataKEF()** function is below.
 tpkarras\KEF\encryptDataKEF(string $data, string $passphrase, string $cipher, int $byte_range = 0, string|null $aad = null, string|null $output = null)
 ```
 
-(Note: **$data** can be either a file path or the data itself. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.)
+> [!NOTE]
+> **$data** can be either a file path or the data itself. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
 
 ## Decrypting data
 
@@ -57,7 +61,8 @@ To finally decrypt the data, pass in the data, the key and/or AAD to the **decry
 tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, string $passphrase, string|null $aad = null, int $start = 0, int $end = 0, int $buffer_size = 0)
 ```
 
-(Note: **$data** can be either a file path, a URL or the data itself. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**. Function should be assigned to variable.)
+> [!NOTE]
+> **$data** can be either a file path, a URL or the data itself. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**. Function should be assigned to variable.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
