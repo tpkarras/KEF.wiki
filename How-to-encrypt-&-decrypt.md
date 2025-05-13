@@ -51,8 +51,10 @@ $variable = new tpkarras\KEF\KEFInfo(string $data)
 
 ### Final steps
 
-To finally decrypt the data, pass in the data, the key and/or AAD like so.
+To finally decrypt the data, pass in the data, the key and/or AAD to the **decryptKEFData()** like so.
 
 ```php
 tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, string $passphrase, string|null $aad = null, int $start = 0, int $end = 0, int $buffer_size = 0)
 ```
+
+(Note: **$data** can be either a file path, a URL or the data itself. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.)
