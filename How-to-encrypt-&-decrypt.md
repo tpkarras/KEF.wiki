@@ -10,6 +10,8 @@ The description for the **encryptDataKEF()** function is below.
 encryptDataKEF(string $data, string $passphrase, string $cipher, int $byte_range = 0, string|null $aad = null, string|null $output = null)
 ```
 
+(Note: **$data** can be either a file path or the data itself. **$output** must be a path with a file name at the end, file must not exist prior.)
+
 ## Decrypting data
 
 Decrypting data requires one more step than encrypting data.
@@ -38,3 +40,5 @@ The checksum of either the original or KEF data can be retrieved using this func
 ```php
 getChecksum(bool $type = false)
 ```
+
+To create the KEFInfo object, simply pass the $data into the function.
