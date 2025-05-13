@@ -28,3 +28,13 @@ The Length of either the original or KEF data can be retrieved using this functi
 ```php
 getLength(bool $type = false)
 ```
+2. The length of the KEF data and the original data, both are used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Content-Length header.
+The Length of either the original or KEF data can be retrieved using this function.
+```php
+getLength(bool $type = false)
+```
+3. The MD5 checksum of the KEF data and the original data, both are used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Etag header.
+The checksum of either the original or KEF data can be retrieved using this function.
+```php
+getChecksum(bool $type = false)
+```
