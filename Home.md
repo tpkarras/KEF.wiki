@@ -2,4 +2,4 @@ Welcome to the KEF wiki, here you will find documentation on how to use KEF and 
 
 ### Usage
 
-* [How to encrypt & decrypt](https://github.com/tpkarras/KEF/wiki/How to encrypt & decrypt)
+* [How to encrypt & decrypt](https://github.com/tpkarras/KEF/wiki/How-to-encrypt-&-decrypt)
