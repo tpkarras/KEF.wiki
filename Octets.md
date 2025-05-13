@@ -60,7 +60,7 @@ continue;
 }
 ```
 
-An example function to parse octets is prov
+An example function to parse octets is provided below.
 
 ```php
 $data = "";
@@ -77,5 +77,14 @@ $element = $element + $number;
 }
 }
 ```
+
+The sequence of octets and what format to parse them in follows below.
+
+1. Cipher: An array of octets parsed as numbers.
+2. Original length: The result of all octets in the sequence added up.
+3. Byte range: The result of all octets in the sequence added up.
+4. Content Type: A string filled with all the octets in the sequence converted from ISO-10646-1 to UTF-8.
+5. Original MD5 Checksum: A string filled with all the octets in the sequence converted from integer to a 2 byte hexadecimal string.
+6. Size Array: An array of octets parsed as numbers, each number represents the length in bytes of the length character.
 
 It is ultimately up to you on how to implement the octet creating/parsing function.
