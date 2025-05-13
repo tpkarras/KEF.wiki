@@ -14,54 +14,19 @@ You will have to create a function to parse numbers into a series of octets. As 
 An example function is provided below.
 
 ```php
-$length = 0;
+$data = "";
+$current_position = 0;
 while(true){
-if(!isset($number)){
-$number = $element;
-if($number > 128){
-if(is_string($length)){
-$length .= hex2bin(dechex(255));
-} else {
-$current_octet .= hex2bin(dechex(255));
-}
-$number = $number - 128;
-} else {
-$number = dechex($number);
-if(strlen($number) & 1){
-$number = "0".$number;
-}
-if(is_string($length)){
-$length .= hex2bin($number);
-$current_octet = $length.$current_octet;
-$length = null;
-$octets .= $current_octet;
-$current_octet = "";
-unset($number);
-break;
-} else {
-$current_octet .= hex2bin($number);
-}
-}
-if(!is_string($length)){
-$length++;
-}
-if(is_string($number)){
-if(isset($key) && isset($element[$key + 1])){
-$key++;
-$number = $element[$key];
-continue;
-} else if($length > 0){
-$number = $length;
-$length = "";
-continue;
-}
-}
+$number = hexdec(bin2hex(substr($data, $current_position, 1)));
+$current_position++;
+if($number === 255){
+$element = $element + ($number >> 1) + 1;
+} else if($number <= 128){
+$element = $element + $number;
+} else if ($number > 128){
+//return exception;
 }
 }
 ```
-
-An example function to parse octets is provided below.
-
-
 
 It is ultimately up to you on how to implement the octet creating/parsing function.
