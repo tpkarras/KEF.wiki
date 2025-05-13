@@ -20,3 +20,11 @@ The octets represent the following format of information.
 > 4. The MIME content type of the original data.
 > 5. The MD5 checksum of the original data.
 > 6. An array of numbers representing the number of bytes for each **LENGTH** character.
+
+Data cannot be deemed **KEF** if it does not have the preceding octets or length characters.
+
+> [!CAUTION]
+> Data in the preceding octets or the following data should not be modified as they contain important information used in the decrypting and verification of encrypted data. Decryption WILL fail if the following conditions are met.
+> 1. Octet is not 0-128 or 255.
+> 2. Any OpenSSL function returns false. This will be either because of incorrect binary information provided or if the cipher method is not the same used when encrypting data.
+> 3. If the length and MD5 hash of both the encrypted and decrypted data do not match. This is non applicable for decrypted data if the range is provided.
