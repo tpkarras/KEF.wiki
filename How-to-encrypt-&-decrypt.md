@@ -18,7 +18,13 @@ You will have to create a **KEFInfo** object in order to decrypt the data.
 
 The **KEFInfo** object has the following parameters required for data decryption and subsequent serving of data.
 
-1. The MIME content type, this can be passed as an HTTP Content-Type header, the Content-Type can be retrieved using this function.
+1. The MIME content type, this can be passed as an HTTP Content-Type header.
+The Content-Type can be retrieved using this function.
 ```php
 getContentType()
+```
+2. The length of the KEF data and the original data, this is used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Content-Length header.
+The Length of either the original or KEF data can be retrieved using this function.
+```php
+getLength(bool $type = false)
 ```
