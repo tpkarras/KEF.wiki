@@ -34,3 +34,7 @@ Currently only OpenSSL is supported due to **KEF**'s design.
 > [!TIP]
 > When implementing **KEF**, keys should be stored in a database accessible only to the application. Keys should also be a random binary string of either the recommended length for the cipher method or a length that is greater than or equal to 16.
 > It is ultimately up to you as to how you can implement **KEF**.
+
+Implementations of **KEF** may use a buffer to keep memory sizes manageable. This implementation for example has a buffer implemented that reads either a user-defined or a default number of bytes from a file or a URL.
+
+Buffer implementations vary based on how it's implemented by the developer.
