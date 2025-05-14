@@ -9,5 +9,5 @@ Welcome to the KEF wiki, here you will find documentation on how to use KEF and 
 
 * [Octets](https://github.com/tpkarras/KEF/wiki/Octets)
 * [Length characters](https://github.com/tpkarras/KEF/wiki/Length-characters)
-* [Ciphers](https://github.com/tpkarras/KEF/wiki/Length-characters)
+* [Ciphers](https://github.com/tpkarras/KEF/wiki/Ciphers)
 * [OpenSSL](https://github.com/tpkarras/KEF/wiki/OpenSSL)
