@@ -31,11 +31,6 @@ The Content-Type can be retrieved using this function.
 ```php
 $variable->getContentType()
 ```
-2. The length of the KEF data and the original data, this is used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Content-Length header.
-The Length of either the original or KEF data can be retrieved using this function.
-```php
-$variable->getLength(bool $type = false)
-```
 2. The length of the KEF data and the original data, both are used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Content-Length header.
 The Length of either the original or KEF data can be retrieved using this function.
 ```php
