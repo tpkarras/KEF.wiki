@@ -17,7 +17,7 @@ The octets represent the following format of information.
 > 1. The cipher method that the data was encrypted in.
 > 2. The original length of the data before encryption.
 > 3. The byte range used to indicate the length of the rows encrypted data.
-> 4. The range if two or more passphrases were used.
+> 4. The multi-encrypt range if two or more passphrases were used.
 > 5. The MIME content type of the original data.
 > 6. The MD5 checksum of the original data.
 > 7. An array of numbers representing the number of bytes for each **LENGTH** character.
