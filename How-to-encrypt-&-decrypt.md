@@ -10,11 +10,11 @@ Encrypting data is done through the **encryptDataKEF()** function which will tak
 The description for the **encryptDataKEF()** function is below.
 
 ```php
-tpkarras\KEF\encryptDataKEF(string $data, string $passphrase, string $cipher, int $byte_range = 0, string|null $aad = null, string|null $output = null)
+tpkarras\KEF\encryptDataKEF(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $aad = null, string|null $output = null)
 ```
 
 > [!NOTE]
-> **$data** can be either a file path or the data itself. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
+> **$data** can be either a file path or the data itself. **$passphrase** must be an array containing 1 or more strings. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
 
 ## Decrypting data
 
@@ -50,10 +50,10 @@ $variable = new tpkarras\KEF\KEFInfo(string $data)
 
 ### Final steps
 
-To finally decrypt the data, pass in the data, the key and/or AAD to the **decryptKEFData()** like so.
+To finally decrypt the data, pass in the data and the passphrases used. If AAD was used, it must also be provided as well.
 
 ```php
-tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, string $passphrase, string|null $aad = null, int $start = 0, int $end = 0, int $buffer_size = 0)
+tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, array $passphrase, string|null $aad = null, int $start = 0, int $end = 0, int $buffer_size = 0)
 ```
 
 > [!NOTE]
