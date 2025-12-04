@@ -57,7 +57,7 @@ tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, array $passphrase, stri
 ```
 
 > [!NOTE]
-> **$data** can be either a file path, a URL or the data itself. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**. Function should be assigned to variable.
+> **$data** can be either a file path, a URL or the data itself. **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**. Function should be assigned to variable.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
