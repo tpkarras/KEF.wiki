@@ -15,48 +15,84 @@ An example function is provided below.
 
 ```php
 $length = 0;
+
 while(true){
+
 if(!isset($number)){
+
 $number = $element;
+
 if($number > 128){
+
 if(is_string($length)){
+
 $length .= hex2bin(dechex(255));
+
 } else {
+
 $current_octet .= hex2bin(dechex(255));
+
 }
+
 $number = $number - 128;
+
 } else {
+
 $number = dechex($number);
+
 if(strlen($number) & 1){
+
 $number = "0".$number;
+
 }
+
 if(is_string($length)){
+
 $length .= hex2bin($number);
 $current_octet = $length.$current_octet;
 $length = null;
 $octets .= $current_octet;
 $current_octet = "";
+
 unset($number);
 break;
+
 } else {
+
 $current_octet .= hex2bin($number);
+
 }
+
 }
+
 if(!is_string($length)){
+
 $length++;
+
 }
+
 if(is_string($number)){
+
 if(isset($key) && isset($element[$key + 1])){
+
 $key++;
 $number = $element[$key];
+
 continue;
+
 } else if($length > 0){
+
 $number = $length;
 $length = "";
+
 continue;
+
 }
+
 }
+
 }
+
 }
 ```
 
@@ -65,16 +101,26 @@ An example function to parse octets is provided below.
 ```php
 $data = "";
 $current_position = 0;
+
 while(true){
+
 $number = hexdec(bin2hex(substr($data, $current_position, 1)));
 $current_position++;
+
 if($number === 255){
+
 $element = $element + ($number >> 1) + 1;
+
 } else if($number <= 128){
+
 $element = $element + $number;
+
 } else if ($number > 128){
+
 //return exception;
+
 }
+
 }
 ```
 
@@ -83,8 +129,9 @@ The sequence of octets and what format to parse them in follows below.
 1. Cipher: An array of octets parsed as numbers.
 2. Original length: The result of all octets in the sequence added up.
 3. Byte range: The result of all octets in the sequence added up.
-4. Content Type: A string filled with all the octets in the sequence converted from ISO-10646-1 to UTF-8.
-5. Original MD5 Checksum: A string filled with all the octets in the sequence converted from integer to a 2 byte hexadecimal string.
-6. Size Array: An array of octets parsed as numbers, each number represents the length in bytes of the length character.
+4. Multi-encrypt range: The result of all octets in the sequence added up.
+5. Content Type: A string filled with all the octets in the sequence converted from ISO-10646-1 to UTF-8.
+6. Original MD5 Checksum: A string filled with all the octets in the sequence converted from integer to a 2 byte hexadecimal string.
+7. Size Array: An array of octets parsed as numbers, each number represents the length in bytes of the length character.
 
 It is ultimately up to you on how to implement the octet creating/parsing function.
