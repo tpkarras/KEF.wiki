@@ -7,10 +7,10 @@ Encrypting data is done through the **encryptDataKEF()** function which will tak
 > [!IMPORTANT]
 > The byte range cannot be less than the **MIN_BYTES** or **MAX_BYTES** constants. Anything below or above will either cause a segmentation fault or be too much for OpenSSL to handle.
 
-The description for the **encryptDataKEF()** function is below.
+The description for the **encryptData()** function is below.
 
 ```php
-tpkarras\KEF\encryptDataKEF(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $aad = null, string|null $output = null)
+tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $aad = null, string|null $output = null)
 ```
 
 > [!NOTE]
@@ -22,9 +22,9 @@ Decrypting data requires one more step than encrypting data.
 
 You will have to create a **KEFInfo** object in order to decrypt the data.
 
-### KEFInfo
+### KEFData
 
-The **KEFInfo** object has the following parameters required for data decryption and subsequent serving of data.
+The **KEFData** object contains the encrypted data and following parameters required for data decryption and subsequent serving of data.
 
 1. The MIME content type, this can be passed as an HTTP Content-Type header.
 The Content-Type can be retrieved using this function.
@@ -41,23 +41,30 @@ The checksum of either the original or KEF data can be retrieved using this func
 ```php
 $variable->getChecksum(bool $type = false)
 ```
+4. Depending on your use situation, you might want to change the buffer size. You can set the amount (in bytes) using this function.
+```php
+$variable->setBufferSize(int $buffer_size)
+```
 
-To create the KEFInfo object, simply create a varaible with the data passed into the function like so.
+To create the KEFData object, simply create a varaible with the file path/URL/data passed into the function like so. You can optionally set the buffer size if you so wish
 
 ```php
-$variable = new tpkarras\KEF\KEFInfo(string $data)
+$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0)
 ```
+
+> [!NOTE]
+> **$data** can be either a file path, a URL or the data itself. **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
 
 ### Final steps
 
 To finally decrypt the data, pass in the data and the passphrases used. If AAD was used, it must also be provided as well.
 
 ```php
-tpkarras\KEF\decryptKEFData(KEFInfo $info, string $data, array $passphrase, string|null $aad = null, int $start = 0, int $end = 0, int $buffer_size = 0)
+$variable->decryptKEFData(array $passphrase, string|null $aad = null, int $start = 0, int $end = 0)
 ```
 
 > [!NOTE]
-> **$data** can be either a file path, a URL or the data itself. **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**. Function should be assigned to variable.
+> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
