@@ -20,7 +20,7 @@ tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $b
 
 Decrypting data requires one more step than encrypting data.
 
-You will have to create a **KEFInfo** object in order to decrypt the data.
+You will have to create a **KEFData** object in order to decrypt the data.
 
 ### KEFData
 
