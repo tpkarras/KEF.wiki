@@ -2,7 +2,7 @@ Encrypting data is a one step process and decrypting data is a two step process.
 
 ## Encrypting data
 
-Encrypting data is done through the **encryptDataKEF()** function which will take the data provided and split it into ranges set by the byte range of which can be the default or manually set.
+Encrypting data is done through the **encryptData()** function which will take the data provided and split it into ranges set by the byte range of which can be the default or manually set.
 
 > [!IMPORTANT]
 > The byte range cannot be less than the **MIN_BYTES** or **MAX_BYTES** constants. Anything below or above will either cause a segmentation fault or be too much for OpenSSL to handle.
@@ -57,7 +57,7 @@ $variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0)
 
 ### Final steps
 
-To finally decrypt the data, pass in the data and the passphrases used. If AAD was used, it must also be provided as well.
+To finally decrypt the data, pass in the passphrases used. If AAD was used, it must also be provided as well.
 
 ```php
 $variable->decrypt(array $passphrase, string|null $aad = null, int $start = 0, int $end = 0)
