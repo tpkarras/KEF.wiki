@@ -64,7 +64,7 @@ $variable->decrypt(array $passphrase, string|null $aad = null, int $start = 0, i
 ```
 
 > [!NOTE]
-> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes.
+> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes. **$end** can also be set to -1 which will retrieve the remainder of data.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
