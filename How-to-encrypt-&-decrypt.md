@@ -60,7 +60,7 @@ $variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0)
 To finally decrypt the data, pass in the passphrases used. If AAD was used, it must also be provided as well.
 
 ```php
-$variable->decrypt(array $passphrase, string|null $aad = null, int $start = 0, int $end = 0)
+$variable->decrypt(array $passphrase, string|null $aad = null, int $start = 0, int $end = -1)
 ```
 
 > [!NOTE]
