@@ -46,14 +46,17 @@ $variable->getChecksum(bool $type = false)
 $variable->setBufferSize(int $buffer_size)
 ```
 
-To create the KEFData object, simply create a varaible with the file path/URL/data passed into the function like so. You can optionally set the buffer size if you so wish
+To create the KEFData object, simply create a varaible with the file path/URL/data passed into the function like so. You can optionally set the buffer size if you so wish, as well as implement custom web/file buffers.
 
 ```php
-$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0)
+$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callable|null $file_buffer = null, callable|null $web_buffer = null)
 ```
 
 > [!NOTE]
 > **$data** can be either a file path, a URL or the data itself. **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
+
+> [!IMPORTANT]
+> **$web_buffer** and **$file_buffer** functions must be able to accept parameters ```(string $data, int $buffer_size, int $level)```. Web buffer must return an array with the checksum, total content length and buffer data in that following order. File buffer must return the buffer data.
 
 ### Final steps
 
