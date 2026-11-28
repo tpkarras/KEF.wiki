@@ -1,0 +1,1 @@
+Starting with v1.5.25.2, you can now implement custom web/file buffers. Useful for any use case a developer may have whether small or big.
