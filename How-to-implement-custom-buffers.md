@@ -10,4 +10,4 @@ Every custom buffer must have parameters `(string $data, int $buffer_size, int $
 [2] => $buffer;
 ```
 
-Custom web/file buffers must be inserted into the KEFData object construction function.
+Custom web/file buffers must be inserted into the KEFData object construction function due to the design of KEF.
