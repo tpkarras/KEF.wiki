@@ -1,4 +1,4 @@
-Encrypting data is a one step process and decrypting data is a two step process. All you need for encrypting and decrypting is the key and/or AAD provided when encrypting and a KEFInfo instance which contains essential information needed to decrypt the data.
+Encrypting data is a one step process and decrypting data is a two step process. All you need for encrypting and decrypting is the key(s) provided when encrypting and a KEFInfo instance which contains essential information needed to decrypt the data.
 
 ## Encrypting data
 
@@ -10,7 +10,7 @@ Encrypting data is done through the **encryptData()** function which will take t
 The description for the **encryptData()** function is below.
 
 ```php
-tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $aad = null, string|null $output = null)
+tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $output = null)
 ```
 
 > [!NOTE]
@@ -57,10 +57,10 @@ $variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callabl
 
 ### Final steps
 
-To finally decrypt the data, pass in the passphrases used. If AAD was used, it must also be provided as well.
+To finally decrypt the data, pass in the passphrases used.
 
 ```php
-$variable->decrypt(array $passphrase, string|null $aad = null, int $start = 0, int $end = -1)
+$variable->decrypt(array $passphrase, int $start = 0, int $end = -1)
 ```
 
 > [!NOTE]
