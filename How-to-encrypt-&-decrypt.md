@@ -1,4 +1,4 @@
-Encrypting data is a one step process and decrypting data is a two step process. All you need for encrypting and decrypting is the key(s) provided when encrypting and a KEFInfo instance which contains essential information needed to decrypt the data.
+Encrypting data is a one step process and decrypting data is a two step process. All you need for encrypting and decrypting is the passphrases provided when encrypting and a KEFInfo instance which contains essential information needed to decrypt the data.
 
 ## Encrypting data
 
