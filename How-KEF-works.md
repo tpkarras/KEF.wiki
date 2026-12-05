@@ -22,6 +22,9 @@ The octets represent the following format of information.
 
 Data cannot be deemed **KEF** if it does not have the preceding octets or length characters.
 
+> [!IMPORTANT]
+> The portion of the header before the map of **LENGTH** characters must be extracted and used as AAD. Before reading the array of numbers, make sure to capture the current position at that time.
+
 > [!CAUTION]
 > Data in the preceding octets or the following data should not be modified as they contain important information used in the decrypting and verification of encrypted data. Decryption WILL fail if the following conditions are met.
 > 1. Octet is not 0-128 or 255.
