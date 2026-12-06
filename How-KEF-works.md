@@ -24,6 +24,7 @@ Data cannot be deemed **KEF** if it does not have the preceding octets or length
 
 > [!IMPORTANT]
 > The portion of the header before the map of **LENGTH** characters must be extracted and used as AAD. Before reading the array of numbers, make sure to capture the current position at that time.
+> You must also append the current range (starting from 0) to the end of the AAD and your implementation must be able to seek and retrieve the proper range in order to decrypt said range.
 
 > [!CAUTION]
 > Data in the preceding octets or the following data should not be modified as they contain important information used in the decrypting and verification of encrypted data. Decryption WILL fail if the following conditions are met.
