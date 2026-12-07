@@ -16,7 +16,7 @@ tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $b
 > [!NOTE]
 > **$data** can be either a file path or the data itself. **$passphrase** must be an array containing 1 or more strings. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
 
-You can also track the progress of decryption by implementing a function. Function must have two parameters, the current progress and the total length.
+You can also track the progress of decryption by implementing a function. The function must have two parameters, the current progress and the total length.
 
 ## Decrypting data
 
