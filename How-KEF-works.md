@@ -1,8 +1,8 @@
 **KEF** is an encryption format designed to store rows of strings of encrypted data alongside additional information required depending on cipher. Each string follows the format provided below.
 
-> **LENGTH**(*character*):**CONTENT**(*binary*)
+> **LENGTH**(*octet*)**LENGTH**(*character*):**CONTENT**(*binary*)
 
-The **LENGTH** character contains the number of bytes in the following **CONTENT**.
+The first **LENGTH** contains an octet representing the number of bytes the following character is. The second **LENGTH** is a character that contains the number of bytes in the following **CONTENT**.
 
 The encrypted data is preceded by octets presented in the following format.
 
@@ -13,18 +13,16 @@ The octets are a series of numbers ranging from 0 to 128 or 255. 255 represents 
 The octets represent the following format of information.
 
 > 1. The cipher method that the data was encrypted in.
-> 2. The original length of the data before encryption.
+> 2. The original length of the data before encryption split into length characters with preceding length octets.
 > 3. The byte range used to indicate the length of the rows encrypted data.
 > 4. The multi-encrypt range if two or more passphrases were used.
 > 5. The MIME content type of the original data.
 > 6. The MD5 checksum of the original data.
-> 7. An array of numbers representing the number of bytes for each **LENGTH** character.
 
 Data cannot be deemed **KEF** if it does not have the preceding octets or length characters.
 
 > [!IMPORTANT]
-> The portion of the header before the map of **LENGTH** characters must be extracted and used as AAD. Before reading the array of numbers, make sure to capture the current position at that time.
-> You must also append the current range (starting from 0) to the end of the AAD and your implementation must be able to seek and retrieve the proper range in order to decrypt said range.
+> You have to append the current range (starting from 0) to the end of the header and use that as the AAD. Your implementation must be able to seek and retrieve the proper range in order to decrypt said range.
 
 > [!CAUTION]
 > Data in the preceding octets or the following data should not be modified as they contain important information used in the decrypting and verification of encrypted data. Decryption WILL fail if the following conditions are met.
