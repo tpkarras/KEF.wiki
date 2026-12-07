@@ -1,6 +1,6 @@
 **KEF** is an encryption format designed to store rows of strings of encrypted data alongside additional information required depending on cipher. Each string follows the format provided below.
 
-> **LENGTH**(*octet*)**LENGTH**(*character*):**CONTENT**(*binary*)
+> **LENGTH**(*octet*):**LENGTH**(*character*):**CONTENT**(*binary*)
 
 The first **LENGTH** contains an octet representing the number of bytes the following character is. The second **LENGTH** is a character that contains the number of bytes in the following **CONTENT**.
 
