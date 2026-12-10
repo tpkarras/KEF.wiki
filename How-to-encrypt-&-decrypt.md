@@ -49,22 +49,22 @@ $variable->setBufferSize(int $buffer_size)
 To create the KEFData object, simply create a variable with the file path/URL/data passed into the function like so. You can optionally set the buffer size if you so wish, as well as [implement custom web/file buffers](https://github.com/tpkarras/KEF/wiki/How-to-implement-custom-buffers).
 
 ```php
-$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callable|null $file_buffer = null, callable|null $web_buffer = null, $output = null)
+$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callable|null $file_buffer = null, callable|null $web_buffer = null)
 ```
 
 > [!NOTE]
-> **$data** can be either a file path, a URL or the data itself, **$output** can be a string, a data resource or true to echo out all contents,  **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
+> **$data** can be either a file path, a URL or the data itself, **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
 
 ### Final steps
 
 To finally decrypt the data, pass in the passphrases used.
 
 ```php
-$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, $output)
+$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, $output = null)
 ```
 
 > [!NOTE]
-> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes. **$end** can also be set to -1 which will retrieve the remainder of data. **$echo** if set to true will output the decrypted data instead of storing it in memory.
+> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes. **$end** can also be set to -1 which will retrieve the remainder of data. **$output** can be a file path, a data resource or true to echo out all contents.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
