@@ -10,11 +10,11 @@ Encrypting data is done through the **encryptData()** function which will take t
 The description for the **encryptData()** function is below.
 
 ```php
-tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, string|null $output = null, callable|null $progress = null)
+tpkarras\KEF\encryptData(string $data, array $passphrase, string $cipher, int $byte_range = 0, int $multi_encrypt_split = 0, $output = null, callable|null $progress = null)
 ```
 
 > [!NOTE]
-> **$data** can be either a file path or the data itself. **$passphrase** must be an array containing 1 or more strings. **$output** must be a path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
+> **$data** can be either a file path or the data itself. **$passphrase** must be an array containing 1 or more strings. **$output** must be a data resource or path with a file name at the end, file must not exist prior; if **$output** is not set, function should be assigned to variable.
 
 You can also track the progress of decryption by implementing a function. The function must have two parameters, the current progress and the total length.
 
@@ -33,15 +33,13 @@ The Content-Type can be retrieved using this function.
 ```php
 $variable->getContentType()
 ```
-2. The length of the KEF data and the original data, both are used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Content-Length header.
-The Length of either the original or KEF data can be retrieved using this function.
+2. The length of the original data.
 ```php
-$variable->getLength(bool $type = false)
+$variable->getLength()
 ```
-3. The MD5 checksum of the KEF data and the original data, both are used to verify the integrity of both the KEF and original data, it can also be passed as an HTTP Etag header.
-The checksum of either the original or KEF data can be retrieved using this function.
+3. The MD5 checksum of the original data.
 ```php
-$variable->getChecksum(bool $type = false)
+$variable->getChecksum()
 ```
 4. Depending on your use situation, you might want to change the buffer size. You can set the amount (in bytes) using this function.
 ```php
@@ -51,18 +49,18 @@ $variable->setBufferSize(int $buffer_size)
 To create the KEFData object, simply create a variable with the file path/URL/data passed into the function like so. You can optionally set the buffer size if you so wish, as well as [implement custom web/file buffers](https://github.com/tpkarras/KEF/wiki/How-to-implement-custom-buffers).
 
 ```php
-$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callable|null $file_buffer = null, callable|null $web_buffer = null)
+$variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callable|null $file_buffer = null, callable|null $web_buffer = null, $output = null)
 ```
 
 > [!NOTE]
-> **$data** can be either a file path, a URL or the data itself. **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
+> **$data** can be either a file path, a URL or the data itself, **$output** can be a string, a data resource or true to echo out all contents,  **$buffer_size** can be used to specify a custom buffer size in bytes, **$buffer_size** cannot be less than **DEFAULT_BUFFER_SIZE**.
 
 ### Final steps
 
 To finally decrypt the data, pass in the passphrases used.
 
 ```php
-$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, bool $echo = false)
+$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, $output)
 ```
 
 > [!NOTE]
