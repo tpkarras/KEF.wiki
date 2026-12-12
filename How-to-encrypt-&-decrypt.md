@@ -60,11 +60,11 @@ $variable = new tpkarras\KEF\KEFData(string $data, int $buffer_size = 0, callabl
 To finally decrypt the data, pass in the passphrases used.
 
 ```php
-$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, $output = null)
+$variable->decrypt(array $passphrase, int $start = 0, int $end = -1, $output = null, HashContext|null $hash = null)
 ```
 
 > [!NOTE]
-> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes. **$end** can also be set to -1 which will retrieve the remainder of data. **$output** can be a file path, a data resource or true to echo all contents.
+> **$passphrase** must be an array of strings. **$start** and **$end** control the range of data retrieved in bytes. **$end** can also be set to -1 which will retrieve the remainder of data. **$output** can be a file path, a data resource or true to echo all contents. **$hash** must be a HashContext generated from **hash_init()**.
 
 The decrypted data will be returned in either it's entirety or the range specified. Depending if any exceptions are thrown during the encryption/decryption process.
 
